@@ -257,6 +257,7 @@ export default function PublicLanding({ onLogin, onRegister, googleEnabled = fal
         <strong>PERIAK</strong>
         <p>Learn. Practise. Excel.</p>
         <nav aria-label="Legal and support">
+          <a href="/nursing-resources">Nursing resources</a>
           <a href="/about">About PERIAK</a>
           <a href="/terms">Terms of Service</a>
           <a href="/privacy">Privacy policy</a>

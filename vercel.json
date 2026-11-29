@@ -62,6 +62,34 @@
     {
       "source": "/recover",
       "destination": "/index.html"
+    },
+    {
+      "source": "/nursing-resources",
+      "destination": "/nursing-resources.html"
+    },
+    {
+      "source": "/nursing-revision-notes",
+      "destination": "/nursing-revision-notes.html"
+    },
+    {
+      "source": "/nursing-past-papers",
+      "destination": "/nursing-past-papers.html"
+    },
+    {
+      "source": "/nursing-mock-exams",
+      "destination": "/nursing-mock-exams.html"
+    },
+    {
+      "source": "/bsc-nursing",
+      "destination": "/bsc-nursing.html"
+    },
+    {
+      "source": "/diploma-nursing",
+      "destination": "/diploma-nursing.html"
+    },
+    {
+      "source": "/certificate-nursing",
+      "destination": "/certificate-nursing.html"
     }
   ]
 }
