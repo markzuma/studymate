@@ -90,6 +90,54 @@
     {
       "source": "/certificate-nursing",
       "destination": "/certificate-nursing.html"
+    },
+    {
+      "source": "/human-anatomy",
+      "destination": "/human-anatomy.html"
+    },
+    {
+      "source": "/medical-physiology",
+      "destination": "/medical-physiology.html"
+    },
+    {
+      "source": "/medical-surgical-nursing",
+      "destination": "/medical-surgical-nursing.html"
+    },
+    {
+      "source": "/clinical-pharmacology",
+      "destination": "/clinical-pharmacology.html"
+    },
+    {
+      "source": "/community-health-nursing",
+      "destination": "/community-health-nursing.html"
+    },
+    {
+      "source": "/midwifery",
+      "destination": "/midwifery.html"
+    },
+    {
+      "source": "/nutrition-and-health",
+      "destination": "/nutrition-and-health.html"
+    },
+    {
+      "source": "/epidemiology-and-demography",
+      "destination": "/epidemiology-and-demography.html"
+    },
+    {
+      "source": "/fundamentals-of-nursing",
+      "destination": "/fundamentals-of-nursing.html"
+    },
+    {
+      "source": "/nursing-clinical-skills",
+      "destination": "/nursing-clinical-skills.html"
+    },
+    {
+      "source": "/nursing-microbiology",
+      "destination": "/nursing-microbiology.html"
+    },
+    {
+      "source": "/mental-health-nursing",
+      "destination": "/mental-health-nursing.html"
     }
   ]
 }
