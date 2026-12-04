@@ -1,0 +1,60 @@
+/* Official Google Sign-In artwork */
+
+.auth-google-section .auth-google-button,
+.auth-card .auth-google-section .auth-google-button,
+.pl3-google-wrap .auth-google-section .auth-google-button,
+:root[data-theme="dark"] .auth-card .auth-google-section .auth-google-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 24px;
+  padding: 0;
+  min-height: 44px;
+  max-width: 100%;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.auth-google-section .auth-google-button img {
+  display: block;
+  width: auto;
+  height: 40px;
+  max-width: 100%;
+  object-fit: contain;
+  flex-shrink: 1;
+}
+
+.auth-google-section .auth-google-button .pk-google-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .auth-google-button .pk-google-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .auth-google-button .pk-google-dark {
+  display: block;
+}
+
+.auth-google-section .auth-google-button:hover {
+  background: transparent;
+  filter: brightness(.96);
+}
+
+.auth-google-section .auth-google-button:focus-visible {
+  outline: 2px solid #287dcc;
+  outline-offset: 3px;
+}
+
+.auth-google-section .auth-google-button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-google-button {
+    transition: none;
+  }
+}

@@ -1312,3 +1312,53 @@
     left: 50%;
   }
 }
+
+/* PERIAK — Dark editorial hero */
+
+:root[data-theme="dark"] .pl3-page .pl3-hero {
+  background: #192b43;
+  border-color: #344762;
+}
+
+:root[data-theme="dark"] .pk-editorial-copy h1 {
+  color: #f1f5ff;
+}
+
+:root[data-theme="dark"] .pk-editorial-copy h1 span {
+  color: #83b7ff;
+}
+
+:root[data-theme="dark"] .pk-editorial-kicker,
+:root[data-theme="dark"] .pl3-hero .pl3-intro,
+:root[data-theme="dark"] .pk-programmes {
+  color: #b6c8df;
+}
+
+:root[data-theme="dark"] .pk-portrait-arch {
+  background: #31547c;
+}
+
+:root[data-theme="dark"] .pk-orbit-ring {
+  border-color: rgba(255,255,255,.18);
+}
+
+:root[data-theme="dark"] .pk-detail-card,
+:root[data-theme="dark"] .pk-floating-symbol {
+  background: #233851;
+  border-color: #405674;
+  color: #90bfff;
+}
+
+:root[data-theme="dark"] .pk-detail-card strong {
+  color: #edf3fc;
+}
+
+:root[data-theme="dark"] .pk-detail-card span {
+  color: #b6c8df;
+}
+
+:root[data-theme="dark"] .pl3-hero .pl3-secondary-btn {
+  background: transparent;
+  border-color: #637c9c;
+  color: #edf3fc;
+}

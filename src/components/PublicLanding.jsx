@@ -397,7 +397,7 @@ export default function PublicLanding({ onLogin, onRegister, googleEnabled = fal
           <nav aria-label="Legal and support">
             <a href="/about">About</a>
             <a href="/terms">Terms</a>
-            <a href="/privacy">Privacy</a>
+            <a href="/privacy">Privacy Policy</a>
             <a href="/delete-account">Delete account</a>
             <a href="mailto:periaksupport@gmail.com">Support</a>
           </nav>
@@ -409,7 +409,7 @@ export default function PublicLanding({ onLogin, onRegister, googleEnabled = fal
             for professional clinical judgment.
             Never submit identifiable patient information.
           </p>
-          <small>© 2026 PERIAK</small>
+          <small>© 2026 PERIAK Education</small>
         </div>
 
       </footer>
