@@ -55,28 +55,24 @@ function FeatureIcon({ title }) {
 
 const features = [
   {
-    title: 'Study notes',
-    desc: 'Structured revision materials for every nursing level.'
+    title: 'Learning resources',
+    icon: 'Study notes',
+    desc: 'Structured notes and nursing knowledge.'
   },
   {
-    title: 'Past papers',
-    desc: 'Examination papers organized by course and institution.'
-  },
-  {
-    title: 'Smart exams',
-    desc: 'Practise MCQs, CATs and mock examinations.'
+    title: 'Exam preparation',
+    icon: 'Smart exams',
+    desc: 'Past papers, CATs and mock examinations.'
   },
   {
     title: 'Clinical learning',
-    desc: 'Develop clinical reasoning and practical skills.'
+    icon: 'Clinical learning',
+    desc: 'Clinical skills and patient simulation.'
   },
   {
-    title: 'Progress tracking',
-    desc: 'Monitor your learning and revision milestones.'
-  },
-  {
-    title: 'Study planner',
-    desc: 'Organize your revision and examination preparation.'
+    title: 'Study management',
+    icon: 'Study planner',
+    desc: 'Track progress and organize revision.'
   }
 ]
 
@@ -297,13 +293,13 @@ export default function PublicLanding({ onLogin, onRegister, googleEnabled = fal
 
       <section className="pl3-section">
 
-        <h2>Your learning toolkit</h2>
+        <h2>Everything you need to learn</h2>
 
         <div className="pl3-feature-grid">
           {features.map(feature => (
             <article key={feature.title} className="pl3-feature-card">
               <div className="pl3-feature-icon">
-                <FeatureIcon title={feature.title} />
+                <FeatureIcon title={feature.icon} />
               </div>
               <h3>{feature.title}</h3>
               <p>{feature.desc}</p>
@@ -389,47 +385,33 @@ export default function PublicLanding({ onLogin, onRegister, googleEnabled = fal
         </div>
       </section>
 
-      <section className="pl3-section pl3-about">
-        <h2>Built for nursing education</h2>
-        <p>
-          PERIAK is an independent nursing learning platform supporting academic revision
-          and examination preparation.
-        </p>
-        <p>
-          Never enter identifiable patient information.
-          It is not a university, licensing authority or substitute for professional
-          clinical judgment. Always cross-check learning materials with your curriculum,
-          textbooks and applicable guidelines.
-        </p>
-      </section>
+      <footer className="pl3-footer pk-simple-footer">
 
-      <footer className="pl3-footer">
-        <div>
-          <strong>PERIAK</strong>
-          <p>Learn. Practise. Excel.</p>
-        </div>
-
-        <nav aria-label="Legal and support">
-          <a href="/nursing-resources">Nursing resources</a>
-          <a href="/about">About PERIAK</a>
-          <a href="/terms">Terms of Service</a>
-          <a href="/privacy">Privacy policy</a>
-          <a href="/delete-account">Account deletion</a>
-          <a href="mailto:periaksupport@gmail.com">Contact support</a>
-          <a
-            href="https://www.pexels.com/photo/confident-young-healthcare-professional-portrait-32115962/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Alternative photo credit
+        <div className="pk-footer-top">
+          <a className="pl3-brand" href="/">
+            <img src="/periak-icon.svg"
+              alt="" width="29" height="29" />
+            <strong>PERIAK</strong>
           </a>
 
-          <a href="https://www.pexels.com/photo/a-doctor-wearing-scrubs-8460157/"
-             target="_blank" rel="noopener noreferrer">Photo credit</a>
+          <nav aria-label="Legal and support">
+            <a href="/about">About</a>
+            <a href="/terms">Terms</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/delete-account">Delete account</a>
+            <a href="mailto:periaksupport@gmail.com">Support</a>
+          </nav>
+        </div>
 
-        </nav>
+        <div className="pk-footer-bottom">
+          <p>
+            For educational purposes only. Not a substitute
+            for professional clinical judgment.
+            Never submit identifiable patient information.
+          </p>
+          <small>© 2026 PERIAK</small>
+        </div>
 
-        <small>© 2026 PERIAK</small>
       </footer>
     </main>
   )

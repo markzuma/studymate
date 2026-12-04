@@ -1044,3 +1044,271 @@
     left: 12.5%;
   }
 }
+
+/* PERIAK — CONTENT CONSOLIDATION */
+
+.pl3-page .pl3-feature-grid {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 12px;
+}
+
+.pl3-page .pl3-feature-card {
+  padding: 17px;
+}
+
+.pl3-page .pl3-section {
+  padding-block: 22px;
+}
+
+.pl3-page .pk-simple-footer {
+  display: grid;
+  gap: 14px;
+  padding: 20px 0;
+  text-align: left;
+}
+
+.pk-footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.pk-footer-top nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.pk-footer-top nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 650;
+  font-size: .8rem;
+}
+
+.pk-footer-top nav a:hover {
+  color: var(--accent);
+}
+
+.pk-footer-bottom {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.pk-footer-bottom p {
+  max-width: 730px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .75rem;
+  line-height: 1.6;
+}
+
+.pk-footer-bottom small {
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .pl3-page .pl3-feature-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+  }
+
+  .pl3-page .pl3-feature-card {
+    padding: 13px;
+  }
+
+  .pk-footer-top,
+  .pk-footer-bottom {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pk-footer-top nav {
+    gap: 10px 16px;
+  }
+
+  .pl3-page .pl3-section {
+    padding-block: 17px;
+  }
+}
+
+
+/* PERIAK — MINIMAL LEGAL LINKS */
+
+.pl3-page .pk-header-resource {
+  font-size: .75rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.pl3-page .pk-footer-top nav {
+  gap: 4px 18px;
+}
+
+.pl3-page .pk-footer-top nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 0;
+  font-size: .75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.pl3-page .pk-footer-top nav a:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pl3-page .pk-simple-footer {
+  padding: 15px 0;
+  gap: 8px;
+}
+
+.pl3-page .pk-footer-bottom {
+  padding-top: 8px;
+}
+
+.pl3-page .pk-footer-bottom p,
+.pl3-page .pk-footer-bottom small {
+  font-size: .72rem;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+@media (max-width: 720px) {
+  .pl3-page .pk-footer-top nav {
+    gap: 2px 16px;
+  }
+
+  .pl3-page .pk-footer-top nav a {
+    min-height: 44px;
+  }
+}
+
+
+/* PERIAK — RESPONSIVE CONTAINMENT */
+
+#root:has(> .pl3-page) {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.pl3-page {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  container-type: inline-size;
+}
+
+.pl3-page > *,
+.pl3-header,
+.pl3-nav,
+.pl3-hero,
+.pl3-section,
+.pl3-feature-grid,
+.pl3-feature-card,
+.pl3-quiz-shell,
+.pl3-quiz-card,
+.pl3-options,
+.pk-footer-top,
+.pk-footer-bottom {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.pl3-page p,
+.pl3-page h3,
+.pl3-page button,
+.pk-footer-top a {
+  overflow-wrap: anywhere;
+}
+
+@container (max-width: 1050px) {
+  .pl3-hero {
+    grid-template-columns:
+      minmax(0,1.1fr)
+      minmax(0,1fr);
+    min-height: 390px;
+  }
+
+  .pk-editorial-details {
+    display: none;
+  }
+
+  .pk-editorial-copy {
+    padding-left: 24px;
+  }
+
+  .pk-editorial-portrait {
+    min-height: 390px;
+  }
+
+  .pl3-hero h1 {
+    font-size: clamp(1.8rem,4.5cqw,3.5rem);
+  }
+
+  .pl3-page .pl3-feature-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@container (max-width: 600px) {
+  .pl3-header {
+    flex-wrap: wrap;
+  }
+
+  .pl3-hero,
+  .pk-editorial-portrait {
+    min-height: 340px;
+  }
+
+  .pk-editorial-copy {
+    padding-left: 14px;
+  }
+
+  .pl3-hero h1 {
+    font-size: clamp(1.35rem,5.5cqw,2.4rem);
+  }
+
+  .pl3-options {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .pl3-page .pl3-feature-card {
+    padding: 12px;
+  }
+}
+
+@container (max-width: 390px) {
+  .pl3-hero {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .pk-editorial-copy {
+    padding: 22px 18px 10px;
+  }
+
+  .pk-editorial-portrait {
+    height: 245px;
+    min-height: 245px;
+  }
+
+  .pk-signature-photo {
+    width: 100%;
+    height: 98%;
+    left: 50%;
+  }
+}
