@@ -808,7 +808,7 @@ export default function AuthGate({ children }) {
         if (data.session) {
           setMessage('Your PERIAK account has been created successfully.')
         } else {
-          setMessage('Your account was created. Sign in below using the same email and password.')
+          setMessage('Check your email for a confirmation link. If you already have a PERIAK account, you can sign in or reset your password.')
           setMode('login')
         }
       } else if (mode === 'login') {
