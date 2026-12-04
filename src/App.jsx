@@ -231,15 +231,9 @@ const legacyUnitCatalogue = {
 
 
 function readLearningData() {
-  try {
-    const saved = JSON.parse(localStorage.getItem('periak_learning_progress_v1') || '{}')
-    return {
-      completed: Array.isArray(saved.completed) ? saved.completed : [],
-      recent: Array.isArray(saved.recent) ? saved.recent : []
-    }
-  } catch {
-    return { completed: [], recent: [] }
-  }
+  // Legacy browser data has no verified account owner.
+  // Never automatically restore it into a student account.
+  return { completed: [], recent: [] }
 }
 
 
@@ -881,31 +875,22 @@ function AppInner({ layout = 'classic', isPremium = false, premiumLoading = fals
         return
       }
 
-      // Legacy shared data is imported only after a successful
-      // cloud read, reducing accidental cross-account migration.
+      // Merge only verified account-specific data.
       const merged = mergeLearningData(
-        mergeLearningData(latestLocal, readLearningData()),
+        latestLocal,
         data?.progress || empty
       )
 
       setLearningData(merged)
 
-      let backupSaved = false
-
       try {
         localStorage.setItem(localKey, JSON.stringify(merged))
-        backupSaved = true
       } catch (storageError) {
         console.warn('Local progress backup failed:', storageError)
       }
 
-      if (backupSaved) {
-        try {
-          localStorage.removeItem('periak_learning_progress_v1')
-        } catch (storageError) {
-          console.warn('Legacy progress cleanup failed:', storageError)
-        }
-      }
+      // Do not import or delete unowned legacy progress.
+      // Existing data can be reviewed separately if needed.
 
       setLearningCloudReady(true)
     }
@@ -960,11 +945,10 @@ function AppInner({ layout = 'classic', isPremium = false, premiumLoading = fals
     if (!learningCloudReady) return
 
     const userId = activeLearningUser
-    const snapshot = learningData
+    if (!userId || progressSessionRef.current !== userId) return
 
-    const storageKey = userId
-      ? `periak_learning_progress_v1_${userId}`
-      : 'periak_learning_progress_v1'
+    const snapshot = learningData
+    const storageKey = `periak_learning_progress_v1_${userId}`
 
     try {
       localStorage.setItem(storageKey, JSON.stringify(snapshot))
@@ -1051,11 +1035,15 @@ function AppInner({ layout = 'classic', isPremium = false, premiumLoading = fals
   }, [learningData, activeLearningUser, learningCloudReady])
 
   const saveLearningData = (next) => {
+    if (
+      !activeLearningUser ||
+      progressSessionRef.current !== activeLearningUser
+    ) return
+
     setLearningData(next)
 
-    const storageKey = activeLearningUser
-      ? `periak_learning_progress_v1_${activeLearningUser}`
-      : 'periak_learning_progress_v1'
+    const storageKey =
+      `periak_learning_progress_v1_${activeLearningUser}`
 
     try {
       localStorage.setItem(storageKey, JSON.stringify(next))
@@ -1536,6 +1524,8 @@ function AppInner({ layout = 'classic', isPremium = false, premiumLoading = fals
           </nav>
         </header>
         <ExamCentre
+          key={activeLearningUser || 'no-account'}
+          userId={activeLearningUser}
           initialRevision={revisionIntent}
           hasPremiumAccess={isPremium}
           premiumLoading={premiumLoading}

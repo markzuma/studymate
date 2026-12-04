@@ -3,13 +3,17 @@ import { useState, useEffect, useRef } from 'react'
 import { useBackHandler } from '../context/NavigationProvider'
 import { supabase } from '../lib/supabase'
 
-export default function MockExam({ subjectId, subjectTitle, attemptKey, examStartedAt, mcqQuestions, writtenQuestions, onExit, onHome }) {
-  const draftKey = `periak_mock_exam_v1_${subjectTitle}`
+export default function MockExam({ userId, subjectId, subjectTitle, attemptKey, examStartedAt, mcqQuestions, writtenQuestions, onExit, onHome }) {
+  const draftKey = userId
+    ? `periak_mock_exam_v2_${userId}_${subjectId}`
+    : null
   const writtenCount = writtenQuestions.shortAnswer.length + writtenQuestions.clinical.length
 
   const [savedDraft] = useState(() => {
     try {
-      const raw = localStorage.getItem(draftKey)
+      const raw = draftKey
+        ? localStorage.getItem(draftKey)
+        : null
       return raw ? JSON.parse(raw) : null
     } catch {
       return null
@@ -68,6 +72,7 @@ export default function MockExam({ subjectId, subjectTitle, attemptKey, examStar
   // Save answers and marking progress automatically.
   useEffect(() => {
     try {
+      if (!draftKey) return
       localStorage.setItem(draftKey, JSON.stringify({
         answers,
         writtenAnswers,
@@ -141,6 +146,7 @@ export default function MockExam({ subjectId, subjectTitle, attemptKey, examStar
   }
 
   function clearDraft() {
+    if (!draftKey) return
     try {
       localStorage.removeItem(draftKey)
     } catch (error) {

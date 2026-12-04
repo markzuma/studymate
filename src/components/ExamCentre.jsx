@@ -1129,17 +1129,21 @@ function shuffleQuestions(questions) {
   return shuffled
 }
 
-export default function ExamCentre({ onHome, hasPremiumAccess = false, premiumLoading = false, isAdmin = false, onUpgrade = () => {} }) {
+export default function ExamCentre({ userId, onHome, hasPremiumAccess = false, premiumLoading = false, isAdmin = false, onUpgrade = () => {} }) {
   const [showHistory, setShowHistory] = useState(false)
   const [showDatabaseExams, setShowDatabaseExams] = useState(false)
   const [accessMessage, setAccessMessage] = useState('')
   const [startingExam, setStartingExam] = useState(false)
   const [answerSubmitting, setAnswerSubmitting] = useState(false)
-  const sessionKey = 'periak_exam_centre_session_v1'
+  const sessionKey = userId
+    ? `periak_exam_centre_session_v2_${userId}`
+    : null
 
   const [savedSession] = useState(() => {
     try {
-      const raw = localStorage.getItem(sessionKey)
+      const raw = sessionKey
+        ? localStorage.getItem(sessionKey)
+        : null
       return raw ? JSON.parse(raw) : null
     } catch {
       return null
@@ -1208,6 +1212,7 @@ export default function ExamCentre({ onHome, hasPremiumAccess = false, premiumLo
   // Restore an active attempt after a browser refresh.
   useEffect(() => {
     try {
+      if (!sessionKey) return
       if (!started) {
         localStorage.removeItem(sessionKey)
         return
@@ -1501,6 +1506,7 @@ export default function ExamCentre({ onHome, hasPremiumAccess = false, premiumLo
   }
 
   function clearSavedSession() {
+    if (!sessionKey) return
     try {
       localStorage.removeItem(sessionKey)
     } catch (error) {
@@ -1536,6 +1542,8 @@ export default function ExamCentre({ onHome, hasPremiumAccess = false, premiumLo
   if (mode === 'mock' && started) {
     return (
       <MockExam
+        key={`${userId}:${selectedSubject}`}
+        userId={userId}
         subjectId={selectedSubject}
         subjectTitle={subjects.find(item => item.id === selectedSubject).title}
         attemptKey={attemptKey}

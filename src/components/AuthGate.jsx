@@ -2,6 +2,7 @@
 import { cloneElement, lazy, Suspense, useCallback, useEffect, useState,
   useRef} from 'react'
 import { supabase } from '../lib/supabase'
+import { clearSessionPrivacy } from '../lib/sessionPrivacy'
 import './AuthGate.css'
 import GoogleSignIn from './GoogleSignIn'
 import PasswordRecovery from './PasswordRecovery'
@@ -430,10 +431,12 @@ export default function AuthGate({ children }) {
 
   useEffect(() => {
     let mounted = true
+    let previousOwner = null
 
     supabase.auth.getSession().then(({ data, error }) => {
       if (!mounted) return
       if (error) setError(error.message)
+      previousOwner = data?.session?.user?.id || null
       setSession(data?.session ?? null)
       setLoading(false)
     })
@@ -441,6 +444,17 @@ export default function AuthGate({ children }) {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, newSession) => {
         if (!mounted) return
+
+        const nextOwner = newSession?.user?.id || null
+
+        if (
+          event === 'SIGNED_OUT' ||
+          (previousOwner && previousOwner !== nextOwner)
+        ) {
+          clearSessionPrivacy(previousOwner)
+        }
+
+        previousOwner = nextOwner
 
         if (event === 'PASSWORD_RECOVERY') {
           setRecoveryRequested(true)
