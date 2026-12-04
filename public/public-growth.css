@@ -1,0 +1,116 @@
+/* PERIAK public growth experience */
+
+.pk-growth-actions h2 {
+  margin-top: 10px;
+}
+
+.pk-growth-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.pk-growth-benefits span {
+  background: #edf5ff;
+  color: #20558b;
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.pk-growth-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.pk-growth-secondary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 15px;
+  border: 1px solid #cbd9e8;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.pk-growth-note {
+  font-size: 13px;
+  color: #52677b;
+  margin: 12px 0;
+}
+
+.pk-growth-share {
+  border-top: 1px solid #dbe4ec;
+  padding-top: 18px;
+  margin-top: 20px;
+}
+
+.pk-growth-share p {
+  font-size: 14px;
+}
+
+a:focus-visible {
+  outline: 2px solid #287dcc;
+  outline-offset: 3px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background: #101827;
+    color: #dce5f1;
+  }
+
+  header,
+  .hero,
+  .content,
+  .related {
+    background: #172235;
+    border-color: #304059;
+  }
+
+  a,
+  .eyebrow {
+    color: #90bfff;
+  }
+
+  .links a,
+  .pk-growth-benefits span {
+    background: #233851;
+    color: #c4dcff;
+  }
+
+  .cta {
+    background: #1765b5;
+    color: #fff;
+  }
+
+  .notice,
+  footer,
+  .pk-growth-note {
+    color: #a5b5ca;
+    border-color: #304059;
+  }
+
+  .pk-growth-secondary,
+  .pk-growth-share {
+    border-color: #405674;
+  }
+}
+
+@media (max-width: 480px) {
+  .pk-growth-buttons a {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+}
