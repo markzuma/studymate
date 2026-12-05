@@ -1,0 +1,109 @@
+/* Periak Education — official social profiles */
+
+.pk-social {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid var(--border, rgba(128,128,128,.25));
+  border-radius: 12px;
+  color: var(--text-primary, inherit);
+  box-sizing: border-box;
+}
+
+.pk-social-copy {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.pk-social-copy strong {
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.pk-social-copy p {
+  margin: 5px 0 0;
+  font-size: .78rem;
+  line-height: 1.5;
+  color: var(--text-muted, inherit);
+}
+
+.pk-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pk-social-link,
+.pl3-footer .pk-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--border, rgba(128,128,128,.25));
+  border-radius: 8px;
+  color: inherit;
+  font-size: .78rem;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.pk-social-link svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.pk-social-facebook svg {
+  color: #1877f2;
+}
+
+.pk-social-instagram svg {
+  color: #e1306c;
+}
+
+.pk-social-link:hover {
+  background: rgba(128,128,128,.08);
+}
+
+.pk-social-link:focus-visible {
+  outline: 2px solid var(--accent, #287bc1);
+  outline-offset: 3px;
+}
+
+.pk-social-compact {
+  margin: 0;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.pk-social-compact .pk-social-copy strong {
+  font-size: .75rem;
+  font-weight: 500;
+  color: var(--text-muted, inherit);
+}
+
+.pk-social-compact .pk-social-link {
+  border: 0;
+  padding: 4px 8px;
+}
+
+@media (max-width: 600px) {
+  .pk-social {
+    gap: 8px;
+  }
+
+  .pk-social-copy {
+    flex-basis: 100%;
+  }
+}

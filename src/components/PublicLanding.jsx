@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './PublicLanding.css'
+import SocialLinks from './SocialLinks'
 import GoogleSignIn from './GoogleSignIn'
 
 const featureIcons = {
@@ -402,6 +403,8 @@ export default function PublicLanding({ onLogin, onRegister, googleEnabled = fal
             <a href="mailto:periaksupport@gmail.com">Support</a>
           </nav>
         </div>
+
+        <SocialLinks compact />
 
         <div className="pk-footer-bottom">
           <p>

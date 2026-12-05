@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import WorkspaceIcon from './WorkspaceIcon'
 import './StudentDashboard.css'
+import SocialLinks from './SocialLinks'
 
 function ProgressBar({ percent }) {
   const value = Math.min(
@@ -512,6 +513,8 @@ export default function StudentDashboard({
         </section>
 
       </div>
+
+      <SocialLinks />
     </main>
   )
 }
